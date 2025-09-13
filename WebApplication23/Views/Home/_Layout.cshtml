@@ -1,0 +1,30 @@
+﻿@{
+    var theme = ViewBag.Theme ?? "light";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>@ViewBag.Title</title>
+    <style>
+        body.light {
+            background-color: white;
+            color: black;
+        }
+        body.dark {
+            background-color: #121212;
+            color: white;
+        }
+        .news-item {
+            margin: 10px 0;
+            padding: 10px;
+            border-bottom: 1px solid gray;
+        }
+    </style>
+</head>
+<body class="@theme">
+    <div class="container">
+        @RenderBody()
+    </div>
+</body>
+</html>

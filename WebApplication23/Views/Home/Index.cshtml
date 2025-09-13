@@ -1,0 +1,32 @@
+﻿@model List<News>
+@{
+    ViewBag.Title = "Блог";
+    string theme = ViewBag.Theme ?? "light";
+
+    var themes = new List<SelectListItem>
+    {
+        new SelectListItem { Text = "Светлая", Value = "light", Selected = theme == "light" },
+        new SelectListItem { Text = "Тёмная", Value = "dark", Selected = theme == "dark" }
+    };
+}
+
+<h1>Мой блог</h1>
+
+<div>
+    @using (Html.BeginForm("SetTheme", "Home", FormMethod.Post))
+    {
+        <label>Выберите тему:</label>
+        @Html.DropDownList("theme", themes, new { @class = "form-control" })
+        <button type="submit" class="btn btn-primary" style="margin-top:10px;">Сохранить</button>
+    }
+</div>
+
+<hr />
+
+@foreach (var news in Model)
+{
+    <div class="news-item">
+        <h3>@news.Title</h3>
+        <p>@news.Content</p>
+    </div>
+}
